@@ -1,0 +1,31 @@
+document.getElementById('regForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = this.name.value;
+  const email = this.email.value;
+  const description = this.description.value;
+  document.getElementById('regMessage').innerText = `Благодарим за регистрацията, ${name}! Описание: ${description}`;
+  this.reset();
+});<form id="registerForm">
+  <input type="text" id="username" placeholder="Потребителско име" required>
+  <input type="email" id="email" placeholder="Имейл" required>
+  <input type="password" id="password" placeholder="Парола" required>
+  <button type="submit">Регистрация</button>
+</form>
+<div id="message"></div>const form = document.getElementById('registerForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault(); // спира формата да се презарежда
+
+  const username = document.getElementById('username').value;
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  // Проверка дали полетата са попълнени
+  if(username && email && password) {
+    message.textContent = `Регистрация успешна! Добре дошъл, ${username}!`;
+    form.reset(); // изчиства формата
+  } else {
+    message.textContent = "Моля, попълни всички полета.";
+  }
+});
